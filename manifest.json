@@ -1,37 +1,23 @@
 {
   "manifest_version": 3,
-  "name": "ChatClip",
-  "description": "Save the latest ChatGPT exchange as Markdown via toolbar button or shortcut.",
-  "version": "0.1.0",
+  "name": "ChatClip – ChatGPT to Markdown",
+  "version": "1.0.0",
+  "description": "ChatGPTとの会話をワンクリックでMarkdownファイルとして保存します。",
   "permissions": [
-    "activeTab",
     "scripting",
-    "downloads"
+    "activeTab",
+    "downloads",
+    "storage"
   ],
   "host_permissions": [
+    "https://chatgpt.com/*",
     "https://chat.openai.com/*"
   ],
-  "background": {
-    "service_worker": "background.js",
-    "type": "module"
-  },
   "action": {
-    "default_title": "Save latest ChatGPT exchange"
+    "default_title": "Save ChatGPT conversation as Markdown"
   },
-  "commands": {
-    "save-chatclip": {
-      "suggested_key": {
-        "default": "Ctrl+Shift+Y",
-        "mac": "Command+Shift+Y"
-      },
-      "description": "Save latest ChatGPT exchange"
-    }
+  "background": {
+    "service_worker": "background.js"
   },
-  "content_scripts": [
-    {
-      "matches": ["https://chat.openai.com/*"],
-      "js": ["src/content.js"],
-      "run_at": "document_idle"
-    }
-  ]
+  "options_page": "options.html"
 }
